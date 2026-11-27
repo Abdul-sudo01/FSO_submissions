@@ -1,0 +1,13 @@
+POST http://localhost:3003/api/blogs
+Content-Type: application/json
+
+{
+    "title" : "new_book",
+    "author" : "Abdul_rehman",
+    "url" : "demo_url",
+    "likes" : 1000
+}
+
+###
+GET http://localhost:3003/api/blogs
+###

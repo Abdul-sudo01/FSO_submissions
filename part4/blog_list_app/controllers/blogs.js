@@ -1,19 +1,20 @@
 const blogRouter = require('express').Router()
-
+const logger = require('../utils/logger')
 const Blog = require('../models/blog')
 
-blogRouter.get('/', (request, response) => {
-  Blog.find({}).then((blogs) => {
-    response.json(blogs)
-  })
+blogRouter.get('/', async (request, response) => {
+  logger.info('endpoint reached : GET /api/blogs')
+
+  const blogs = await Blog.find({})
+  logger.info('blogs fetched : ', blogs.length)
+  response.json(blogs)
 })
 
-blogRouter.post('/', (request, response) => {
+blogRouter.post('/', async (request, response) => {
   const blog = new Blog(request.body)
 
-  blog.save().then((result) => {
-    response.status(201).json(result)
-  })
+  const result = await blog.save()
+  response.status(201).json(result)
 })
 
 module.exports = blogRouter

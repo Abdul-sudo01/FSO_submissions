@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch index.js",
-    "test": "node --test",
+    "dev": "NODE_ENV=development node --watch index.js",
+    "test": "NODE_ENV=test node --test",
     "lint": "eslint ."
   },
   "keywords": [],
@@ -13,9 +13,17 @@
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
+    "cross-env": "^10.1.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "lint": "^1.2.2",
-    "mongoose": "^9.13.1"
+    "mongoose": "^9.13.1",
+    "supertest": "^7.3.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin-js": "^4.4.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   }
 }

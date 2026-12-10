@@ -1,7 +1,3 @@
-const dummy = (blogs) => {
-  return 1
-}
-
 const totalLikes = (blogList) => {
   const reducer = (sum, item) => {
     return sum + item.likes
@@ -10,6 +6,5 @@ const totalLikes = (blogList) => {
 }
 
 module.exports = {
-  dummy,
   totalLikes,
 }

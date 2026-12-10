@@ -1,6 +1,4 @@
 const logger = require('./utils/logger')
-logger.info('Checkpoint 2 : app.js loading...')
-
 const express = require('express')
 const mongoose = require('mongoose')
 const blogRouter = require('./controllers/blogs')

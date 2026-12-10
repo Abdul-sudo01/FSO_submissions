@@ -36,7 +36,7 @@ test('checking unique identity', async () => {
     .expect('Content-Type', /application\/json/)
 
   for (const eachBlog of response.body) {
-    assert(eachBlog.id)
+    assert.ok(eachBlog.id)
     assert.strictEqual(eachBlog._id, undefined)
   }
 })

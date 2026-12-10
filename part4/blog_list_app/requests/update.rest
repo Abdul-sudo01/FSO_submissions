@@ -1,0 +1,9 @@
+PUT http://localhost:3003/api/blogs/6b1a7eeac6eb1a016691dc2f
+Content-Type: application/json
+
+{
+    "title" : "book3",
+    "author" : "Abdul",
+    "url" : "demo_url",
+    "likes" : 1111
+}

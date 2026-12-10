@@ -41,6 +41,29 @@ test('checking unique identity', async () => {
   }
 })
 
+test('creating a new blog using POST request', async () => {
+  const initialBlogs = await helper.blogsInDB()
+
+  const blogToSave = {
+    title: 'book4',
+    author: 'Abdul_rehman',
+    url: 'demo_url',
+    likes: 10000,
+  }
+
+  await api
+    .post('/api/blogs')
+    .send(blogToSave)
+    .expect(201)
+    .expect('Content-Type', /application\/json/)
+
+  const totalBlogs = await helper.blogsInDB()
+  const uniqueTitle = totalBlogs.map((e) => e.title)
+
+  assert(uniqueTitle.includes('book4'))
+  assert.strictEqual(totalBlogs.length, initialBlogs.length + 1)
+})
+
 after(async () => {
   mongoose.connection.close()
 })

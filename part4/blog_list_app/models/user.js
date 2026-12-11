@@ -7,10 +7,13 @@ const userSchema = new mongoose.Schema({
     unique: true,
     minlength: 3,
   },
-  name: String,
+  name: {
+    type: String,
+    unique: true,
+  },
   passwordHash: String,
 
-  Blogs: [
+  blogs: [
     {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Blog',

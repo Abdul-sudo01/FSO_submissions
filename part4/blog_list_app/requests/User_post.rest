@@ -2,10 +2,12 @@ POST http://localhost:3003/api/blogs
 Content-Type: application/json
 
 {
-    "title" : "book2",
+    "title" : "book1",
     "author" : "Abdul_rehman",
     "url" : "demo_url",
-    "likes" : 1000
+    "likes" : 100880,
+    "userId": "6b1b8ef3786f9772518b1631"
+
 }
 
 
